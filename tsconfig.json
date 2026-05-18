@@ -1,8 +1,44 @@
 {
-  "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
-    "sourceMap": true,
-    "outDir": "dist"
-  }
+	"compilerOptions": {
+		"resolveJsonModule": true,
+		"target": "ESNEXT",
+		"module": "commonjs",
+		"moduleResolution": "node",
+		"outDir": "./",
+		"rootDir": "./",
+		"baseUrl": "src",
+		"paths": {
+			"@/*": ["*"],
+			"@configs": ["configs/index"],
+			"@configs/*": ["configs/*"],
+
+			"@constants": ["constants/index"],
+			"@constants/*": ["constants/*"],
+
+			"@interfaces": ["interfaces/index"],
+			"@interfaces/*": ["interfaces/*"],
+
+			"@utils": ["utils/index"],
+			"@utils/*": ["utils/*"]
+
+		},
+		"noEmit": true,
+		"strict": true,
+		"typeRoots": [
+			"./node_modules/@types"
+		],
+		"esModuleInterop": true,
+		"experimentalDecorators": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"isolatedModules": true
+	},
+	"exclude": [
+		"node_modules",
+		".build",
+		"src/public"
+	],
+	"ts-node": {
+        "swc": true
+      }
 }
